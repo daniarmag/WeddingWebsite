@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel & Cheli — October 1, 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@300;400;500&family=Forum&family=Cormorant+Infant:wght@300;400&family=Cinzel:wght@300;400&family=Gwendolyn:wght@400;700&family=M+PLUS+Rounded+1c:wght@300;400&family=Playpen+Sans+Hebrew:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #fff9f5;
+      --warm:  #e8ddd0;
+      --burgundy: #4b2227;
+      --dark:  #3a0404;
+      --mid:   #7a4050;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Cormorant Infant', serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body.lang-he {
+      direction: rtl;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.4rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .monogram {
+      font-family: 'Forum', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      font-weight: 100;
+      letter-spacing: 0.15em;
+      color: var(--burgundy);
+    }
+
+    nav .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    nav ul { display: flex; gap: 2.5rem; list-style: none; }
+
+    nav a {
+      text-decoration: none;
+      color: var(--burgundy);
+      font-family: 'Cormorant SC', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover { opacity: 0.6; }
+
+    body.lang-he nav { direction: ltr; }
+    body.lang-he nav .monogram { font-family: 'Forum', serif; font-style: italic; font-weight: 100; }
+    body.lang-he nav a { font-family: 'M PLUS Rounded 1c', sans-serif; }
+
+    .lang-switcher { display: flex; gap: 0.4rem; }
+
+    .lang-btn {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--burgundy);
+      font-family: 'Forum', serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      padding: 0.25rem 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+    }
+
+    .lang-btn:hover, .lang-btn.active {
+      border-color: var(--burgundy);
+      opacity: 1;
+    }
+
+    .version-switch {
+      position: fixed;
+      left: 50%;
+      bottom: 0.9rem;
+      transform: translateX(-50%);
+      z-index: 1200;
+      padding: 0.2rem 0.7rem;
+      border: 1px solid rgba(75, 34, 39, 0.12);
+      background: rgba(255, 249, 245, 0.12);
+      color: rgba(75, 34, 39, 0.18);
+      text-decoration: none;
+      font-family: 'Forum', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.12;
+      transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      backdrop-filter: blur(3px);
+    }
+
+    .version-switch:hover {
+      opacity: 0.55;
+      color: var(--burgundy);
+      border-color: rgba(75, 34, 39, 0.35);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      background: url('hero.jpeg') center/cover;
+      opacity: 0;
+      animation: fadeIn 1.8s ease forwards 0.3s;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 9rem 4rem 6rem;
+      opacity: 0;
+      animation: slideIn 1.4s ease forwards 0.6s;
+    }
+
+    body.lang-he .hero-content { padding: 9rem 4rem 6rem; }
+
+    /* "It's a Forever" — thin italic Cormorant, like BP-Juliette */
+    .hero-eyebrow {
+      font-family: 'Gwendolyn', cursive;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.02em;
+      color: var(--burgundy);
+      margin-bottom: 0;
+      line-height: 1.15;
+      text-transform: none;
+    }
+
+    /* "KIND OF THING" — Hello Paris style: spaced, extralight */
+    .hero-tagline {
+      font-family: 'Cormorant SC', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 3.5rem;
+    }
+
+    body.lang-he .hero-eyebrow { font-family: 'Gwendolyn', cursive; font-style: normal; font-size: clamp(3rem, 5vw, 4.5rem); }
+    body.lang-he .hero-tagline { font-family: 'Cormorant SC', serif; letter-spacing: 0.2em; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+
+    /* "DANIEL & CHELI" — Cinzel spaced caps */
+    h1 {
+      font-family: 'Cormorant SC', serif;
+      font-size: clamp(2.2rem, 3.2vw, 3rem);
+      font-weight: 200;
+      letter-spacing: 0.15em;
+      line-height: 1.2;
+      color: var(--burgundy);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-family: 'Cormorant SC', serif;
+      font-weight: 100;
+      font-size: 1.2em;
+    }
+
+    body.lang-he h1 {
+      font-family: 'Cormorant SC', serif;
+      letter-spacing: 0.15em;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .hero-divider { width: 40px; height: 1px; background: var(--burgundy); margin: 1.5rem 0; opacity: 0.4; }
+
+    .hero-date {
+      font-family: 'Forum', serif;
+      font-size: 1.15rem;
+      font-weight: 200;
+      letter-spacing: 0.12em;
+      color: var(--burgundy);
+      margin-bottom: 0.3rem;
+      text-transform: none;
+    }
+
+    body.lang-he .hero-date { font-family: 'M PLUS Rounded 1c', sans-serif; letter-spacing: 0.12em; font-size: 1.15rem; }
+
+    body.lang-he .hero-location { font-family: 'M PLUS Rounded 1c', sans-serif; letter-spacing: 0.12em; font-size: 1.15rem; }
+
+    .hero-location {
+      font-family: 'Forum', serif;
+      font-size: 1.15rem;
+      font-weight: 200;
+      letter-spacing: 0.12em;
+      color: var(--burgundy);
+    }
+
+    .hero-nav-links {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.78rem;
+      border: 1px solid rgba(75, 34, 39, 0.35);
+      color: var(--burgundy);
+      text-decoration: none;
+      font-family: 'Forum', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      background: rgba(255, 249, 245, 0.55);
+    }
+
+    .map-link:hover {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    .map-link img {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .map-link.icon-only {
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    .map-link.icon-only img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .map-link.icon-only:hover {
+      background: transparent;
+      color: inherit;
+      opacity: 0.75;
+    }
+
+    .route-note {
+      margin-top: 0.8rem;
+      font-family: 'Forum', serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: var(--burgundy);
+      opacity: 0.85;
+    }
+
+    body.lang-he .map-link,
+    body.lang-he .route-note {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .hero-actions {
+      margin-top: 3rem;
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta,
+    .hero-calendar-btn {
+      margin-top: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 210px;
+      height: 50px;
+      text-align: center;
+      padding: 0.9rem 1.3rem;
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      text-decoration: none;
+      font-family: 'Forum', serif;
+      font-size: 0.8rem;
+      font-weight: 200;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      background: rgba(255, 249, 245, 0.45);
+      cursor: pointer;
+    }
+
+    .hero-cta:hover,
+    .hero-calendar-btn:hover {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    body.lang-he .hero-cta,
+    body.lang-he .hero-calendar-btn { font-family: 'M PLUS Rounded 1c', sans-serif; letter-spacing: 0.06em; text-transform: none; font-size: 0.88rem; }
+
+    body.lang-he #hero { direction: ltr; }
+
+    /* ── COUNTDOWN ── */
+    #countdown {
+      background-color: #4b2227;
+      background-image: url('flowers.png');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: multiply;
+      color: var(--cream);
+      padding: 4rem;
+      display: flex;
+      justify-content: center;
+      gap: 6rem;
+    }
+
+    .count-item { text-align: center; opacity: 0; animation: fadeUp 0.8s ease forwards; }
+    .count-item:nth-child(1) { animation-delay: 0.1s; }
+    .count-item:nth-child(2) { animation-delay: 0.2s; }
+    .count-item:nth-child(3) { animation-delay: 0.3s; }
+    .count-item:nth-child(4) { animation-delay: 0.4s; }
+
+    .count-num {
+      font-family: 'Cinzel', serif;
+      font-size: 3.8rem;
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1;
+      letter-spacing: 0.1em;
+    }
+
+    .count-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,249,245,0.75);
+      margin-top: 0.6rem;
+    }
+
+    body.lang-he .count-label { letter-spacing: 0.02em; font-size: 0.8rem; font-family: 'M PLUS Rounded 1c', sans-serif; text-transform: none; }
+    body.lang-he #countdown { direction: ltr; }
+
+    /* ── STORY ── */
+    #story {
+      padding: 8rem 10vw;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 8rem;
+      align-items: center;
+    }
+
+    body.lang-he #story { direction: rtl; }
+
+    .story-text h2 {
+      font-family: 'Cormorant SC', serif;
+      font-size: clamp(2.6rem, 4.3vw, 3.9rem);
+      font-weight: 200;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    body.lang-he .story-text h2 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: clamp(2.15rem, 3.6vw, 3.15rem);
+    }
+    body.lang-he .story-text p {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.12rem;
+      line-height: 1.78;
+    }
+
+    .story-text h2 span { display: inline; font-style: normal; color: var(--dark); }
+
+    .story-text p {
+      font-family: 'Cormorant Infant', serif;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--dark);
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.01em;
+    }
+
+    .story-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 108%;
+      justify-self: end;
+    }
+    .story-img { background: var(--warm); aspect-ratio: 3/4; overflow: hidden; }
+    .story-img:first-child { margin-top: 3rem; }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .story-img:hover img { transform: scale(1.04); }
+
+    /* ── DETAILS ── */
+    #details {
+      background-color: #4b2227;
+      background-image: url('flowers.png');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: multiply;
+      padding: 5rem 8vw 6.5rem;
+    }
+
+    body.lang-he #details { direction: rtl; }
+
+    .details-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .details-header h2 {
+      font-family: 'Cormorant SC', serif;
+      font-size: clamp(2.6rem, 4.6vw, 3.8rem);
+      font-weight: 200;
+      color: rgba(255,249,245,0.88);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    body.lang-he .details-header h2 { font-family: 'M PLUS Rounded 1c', sans-serif; }
+
+    .details-header .schedule-label {
+      font-family: 'Gwendolyn', cursive;
+      font-size: 5rem;
+      font-weight: 400;
+      font-style: normal;
+      color: rgba(255,249,245,0.88);
+      letter-spacing: 0.02em;
+    }
+
+    body.lang-he .details-header .schedule-label { font-family: 'Playpen Sans Hebrew', sans-serif; font-style: normal; font-size: 1.6rem; }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6rem;
+    }
+
+    .detail-card {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .detail-card.visible { opacity: 1; transform: translateY(0); }
+
+    .detail-icon {
+      width: 230px;
+      height: 230px;
+      object-fit: contain;
+      margin: -1.4rem 0 -1.6rem;
+      opacity: 0.7;
+      display: block;
+      transform: scale(1.35);
+      transform-origin: center center;
+    }
+
+    .detail-card .time {
+      font-family: 'Forum', serif;
+      font-size: 1.8rem;
+      font-weight: 200;
+      letter-spacing: 0.1em;
+      color: rgba(255,249,245,0.88);
+      margin: 0 0 -0.1rem;
+      line-height: 1;
+      display: block;
+    }
+
+    body.lang-he .detail-card .time { font-family: 'M PLUS Rounded 1c', sans-serif; letter-spacing: 0.02em; }
+
+    .detail-card h3 {
+      font-family: 'Gwendolyn', cursive;
+      font-size: 2rem;
+      font-weight: 400;
+      font-style: normal;
+      color: #ffffff;
+      margin: -0.05rem 0 0;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    body.lang-he .detail-card h3 { font-family: 'Playpen Sans Hebrew', sans-serif; font-style: normal; font-size: 1.4rem; }
+
+    .detail-card p {
+      font-family: 'Cormorant Infant', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.4;
+      color: rgba(255,249,245,0.93);
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+
+    body.lang-he .detail-card p { font-family: 'M PLUS Rounded 1c', sans-serif; }
+
+    /* ── INFO SECTION ── */
+    #info {
+      background: var(--cream);
+      padding: 5rem 10vw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+
+    body.lang-he #info { direction: rtl; }
+
+    .info-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .info-block h3 {
+      font-family: 'Cormorant SC', serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      font-weight: 200;
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    body.lang-he .info-block h3 { font-family: 'M PLUS Rounded 1c', sans-serif; }
+
+    .info-block p {
+      font-family: 'Cormorant Infant', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--dark);
+      letter-spacing: 0;
+      word-spacing: -0.08em;
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    body.lang-he .info-block p { font-family: 'M PLUS Rounded 1c', sans-serif; }
+
+    .map-icons {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: auto;
+      padding-top: 1.5rem;
+    }
+
+    #info .map-link.icon-only {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #info .map-link.icon-only img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
+      justify-content: center;
+    }
+
+    .swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+    }
+
+    /* ── LETTER ── */
+    #letter {
+      padding: 3.5rem 4vw 8rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    body.lang-he #letter { direction: rtl; }
+
+    .letter-frame {
+      border: 4px solid var(--burgundy);
+      padding: 2.5rem 3rem;
+      position: relative;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Infant', serif;
+      font-size: clamp(0.98rem, 1.8vw, 1.35rem);
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--dark);
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.01em;
+    }
+
+    body.lang-he .letter-body { font-family: 'M PLUS Rounded 1c', sans-serif; }
+
+    .letter-signature {
+      font-family: 'Gwendolyn', cursive;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 400;
+      font-style: normal;
+      color: var(--dark);
+      margin-top: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .letter-note {
+      font-family: 'Cormorant Infant', serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--mid);
+      margin-top: 2.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    body.lang-he .letter-note { font-family: 'M PLUS Rounded 1c', sans-serif; }
+
+    body.lang-he .letter-signature {
+      font-family: 'Playpen Sans Hebrew', sans-serif;
+      font-style: normal;
+      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: #4b2227;
+      background-image: url('flowers.png');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: multiply;
+      color: rgba(255,249,245,0.6);
+      text-align: center;
+      padding: 3rem;
+      font-family: 'Forum', serif;
+      font-size: 0.8rem;
+      font-weight: 200;
+      letter-spacing: 0.15em;
+    }
+
+    footer .monogram {
+      font-family: 'Forum', serif;
+      font-size: 2rem;
+      color: rgba(255,249,245,0.75);
+      display: block;
+      margin-bottom: 1rem;
+      font-style: italic;
+      font-weight: 100;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 1366px) and (min-width: 901px) {
+      .hero-content,
+      body.lang-he .hero-content {
+        padding: 8.2rem 2rem 5.6rem;
+      }
+
+      .hero-date,
+      body.lang-he .hero-date {
+        font-size: 1.03rem;
+        letter-spacing: 0.08em;
+      }
+
+      .hero-location,
+      body.lang-he .hero-location {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      #info {
+        padding: 5rem 7vw;
+        gap: 2.4rem;
+      }
+
+      .info-block p {
+        font-size: 1.02rem;
+        line-height: 1.62;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-photo { min-height: 50vh; }
+      .hero-content { padding: 4rem 2rem; }
+      body.lang-he .hero-content { padding: 4rem 2rem; }
+      .hero-cta,
+      .hero-calendar-btn {
+        width: 172px;
+        height: 42px;
+        padding: 0.72rem 0.9rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.11em;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      body.lang-he h1 {
+        letter-spacing: 0.08em;
+      }
+      .hero-location {
+        font-size: 0.98rem;
+        letter-spacing: 0.04em;
+        line-height: 1.3;
+      }
+      nav { padding: 1.2rem 2rem; }
+      nav ul { display: none; }
+      .nav-right { gap: 1rem; }
+      .lang-switcher {
+        position: fixed;
+        top: 0.95rem;
+        right: 1rem;
+        z-index: 1300;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+      .lang-btn {
+        font-size: 0.7rem;
+        width: 1.6rem;
+        height: 1.6rem;
+        min-width: 1.6rem;
+        padding: 0;
+        letter-spacing: 0;
+        color: rgba(58, 52, 47, 0.92);
+        border-color: rgba(58, 52, 47, 0.3);
+        background: rgba(255, 249, 245, 0.42);
+      }
+      .lang-btn:hover,
+      .lang-btn.active {
+        background: rgba(58, 52, 47, 0.6);
+        color: rgba(255, 249, 245, 0.95);
+        border-color: rgba(58, 52, 47, 0.6);
+      }
+      #story { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 6vw; }
+      .story-text { text-align: center; }
+      .story-text h2 {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .details-header h2 {
+        font-size: clamp(1.75rem, 7.4vw, 2.25rem);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .details-header .schedule-label {
+        font-size: clamp(2.7rem, 11vw, 3.7rem);
+      }
+      body.lang-he .details-header .schedule-label {
+        font-size: 1.35rem;
+      }
+      .story-images {
+        width: 100%;
+        max-width: 540px;
+        justify-self: center;
+        margin: 0 auto;
+      }
+      .details-grid { grid-template-columns: 1fr; }
+      #details { padding: 5rem 6vw; }
+      #info { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 6vw; }
+      #countdown {
+        gap: 0.7rem;
+        flex-wrap: nowrap;
+        padding: 2.4rem 0.9rem;
+      }
+      .count-item { flex: 1; min-width: 0; }
+      .count-num {
+        font-size: clamp(1.5rem, 7vw, 2.25rem);
+        letter-spacing: 0.04em;
+      }
+      .count-label {
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+      }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="monogram">D & C</span>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#story" data-i18n="nav_story">our story</a></li>
+        <li><a href="#details" data-i18n="nav_details">details</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('en')">en</button>
+        <button class="lang-btn" onclick="setLang('he')">he</button>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-i18n="hero_eyebrow">It's a Forever</p>
+      <p class="hero-tagline" data-i18n="hero_tagline">Kind of Thing</p>
+      <h1>Daniel <em>&</em> Cheli</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-date" data-i18n="hero_date">October 1st, 2026</p>
+      <p class="hero-location" data-i18n="hero_location">Bikta BaYaar 634 · Beit Oren, Israel</p>
+      <div class="hero-actions">
+        <a href="#story" class="hero-cta" data-i18n="hero_cta">View Details</a>
+        <button type="button" class="hero-calendar-btn" data-i18n="hero_add_calendar" onclick="addToCalendar()">Add to Calendar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="countdown">
+    <div class="count-item">
+      <div class="count-num" id="days">—</div>
+      <div class="count-label" data-i18n="cd_days">Days</div>
+    </div>
+    <div class="count-item">
+      <div class="count-num" id="hours">—</div>
+      <div class="count-label" data-i18n="cd_hours">Hours</div>
+    </div>
+    <div class="count-item">
+      <div class="count-num" id="minutes">—</div>
+      <div class="count-label" data-i18n="cd_minutes">Minutes</div>
+    </div>
+    <div class="count-item">
+      <div class="count-num" id="seconds">—</div>
+      <div class="count-label" data-i18n="cd_seconds">Seconds</div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="story-text">
+      <h2 data-i18n="story_title_html">our <span>story</span></h2>
+      <p data-i18n="story_p1">It started with a plan disguised as a coincidence. Back in 2017, Daniel heard that Cheli, a girl from school, would be volunteering at a local supermarket that afternoon. So he showed up, pretending it was the most natural thing in the world.</p>
+      <p data-i18n="story_p2">It worked. They started talking, and haven't really stopped since.</p>
+      <p data-i18n="story_p3">Eight years later, Daniel and Cheli flew to Iceland. For a week he carried a ring in his pocket, waiting for the right moment. It found him in Þakgil, a hidden canyon of waterfalls and volcanic cliffs at the edge of the world. She said yes.</p>
+    </div>
+    <div class="story-images">
+      <div class="story-img"><img src="couple1.jpeg" alt=""></div>
+      <div class="story-img"><img src="couple2.png" alt=""></div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="details-header">
+      <h2 data-i18n="details_title">our wedding day</h2>
+      <span class="schedule-label" data-i18n="details_schedule">Schedule</span>
+    </div>
+    <div class="details-grid">
+      <div class="detail-card">
+        <span class="time">19:00</span>
+        <img class="detail-icon" src="2glass.png" alt="">
+        <h3 data-i18n="d1_title">Reception</h3>
+        <p data-i18n="d1_text">Arrive, mingle, and enjoy cocktails and starters.</p>
+      </div>
+      <div class="detail-card">
+        <span class="time">20:30</span>
+        <img class="detail-icon" src="gate.png" alt="">
+        <h3 data-i18n="d2_title">Ceremony</h3>
+        <p data-i18n="d2_text">The ceremony begins under the open sky.</p>
+      </div>
+      <div class="detail-card">
+        <span class="time">21:00</span>
+        <img class="detail-icon" src="6glass.png" alt="">
+        <h3 data-i18n="d3_title">Dinner & Party</h3>
+        <p data-i18n="d3_text">Dinner, followed by music, dancing, and celebration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="info-block">
+      <h3 data-i18n="info_getting_there">Getting There</h3>
+      <p data-i18n="info_directions">Bikta BaYaar is located in Carmel Forest. We recommend taking Route 672 (University of Haifa) and avoiding Route&nbsp;7212.</p>
+      <div class="map-icons">
+        <a class="map-link icon-only" href="https://www.waze.com/ul?q=Bikta%20Bayar%20634%2C%20Beit%20Oren&navigate=yes" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn.simpleicons.org/waze/33CCFF" alt="Waze">
+        </a>
+        <a class="map-link icon-only" href="https://www.google.com/maps/dir/?api=1&destination=Bikta%20Bayar%20634%2C%20Beit%20Oren%2C%20Israel&travelmode=driving&waypoints=University%20of%20Haifa" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn.simpleicons.org/googlemaps/34A853" alt="Google Maps">
+        </a>
+      </div>
+    </div>
+    <div class="info-block">
+      <h3 data-i18n="info_dress_code">Dress Code</h3>
+      <p data-i18n="info_dress_text">For those who enjoy coordinating, our colour palette includes burgundy and pink tones.</p>
+      <div class="color-swatches">
+        <div class="swatch" style="background: #520621;"></div>
+        <div class="swatch" style="background: #4b2227;"></div>
+        <div class="swatch" style="background: #c291a2;"></div>
+        <div class="swatch" style="background: #edced9;"></div>
+      </div>
+    </div>
+    <div class="info-block">
+      <h3 data-i18n="info_rsvp">Rsvp's</h3>
+      <p data-i18n="info_rsvp_text">Formal invitations and RSVP information will be sent closer to the wedding date, along with full event details.</p>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="letter-frame">
+      <p class="letter-body" data-i18n="letter_p1">We would be honoured to have you with us as we celebrate the beginning of our life together.</p>
+      <p class="letter-body" data-i18n="letter_p2">As we count down to the big day, we hope this website has given you all the details you need.</p>
+      <p class="letter-body" data-i18n="letter_p3">Your presence means the world to us, and we can’t wait to celebrate together!</p>
+      <p class="letter-body" data-i18n="letter_closing" style="margin-bottom:0.3rem">With Love,</p>
+      <p class="letter-signature" data-i18n="letter_signature">Daniel & Cheli</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="monogram">D & C</span>
+    <span data-i18n="footer_text">October 1, 2026 &nbsp;·&nbsp; Beit Oren, Israel</span>
+  </footer>
+
+  <a class="version-switch" href="legacy.html" aria-label="Switch to original version">Original</a>
+
+  <script>
+    const t = {
+      en: {
+        nav_story:'our story', nav_details:'details',
+        hero_eyebrow:"It's a Forever", hero_tagline:'Kind of Thing',
+        hero_date:'October 1st, 2026', hero_location:'Bikta BaYaar 634 · Beit Oren, Israel', hero_cta:'View Details', hero_add_calendar:'Add to Calendar',
+        hero_waze:'Open in Waze', hero_gmaps:'Open in Google Maps',
+        hero_route_note:'Please arrive via Route 672 and avoid Route 7212.',
+        cd_days:'Days', cd_hours:'Hours', cd_minutes:'Minutes', cd_seconds:'Seconds',
+        story_title_html:'our <span>story</span>',
+        story_p1:'It started with a plan disguised as a coincidence. Back in 2017, Daniel heard that Cheli, a girl from school, would be volunteering at a local supermarket that afternoon. So he showed up, pretending it was the most natural thing in the world.',
+        story_p2:"It worked. They started talking, and haven't really stopped since.",
+        story_p3:'Eight years later, Daniel and Cheli flew to Iceland. For a week he carried a ring in his pocket, waiting for the right moment. It found him in Þakgil, a hidden canyon of waterfalls and volcanic cliffs at the edge of the world. She said yes.',
+        details_title:'our wedding day', details_schedule:'Schedule',
+        d1_title:'Reception', d1_text:'Arrive, mingle, and enjoy cocktails and starters.',
+        d2_title:'Ceremony', d2_text:'The ceremony begins under the open sky.',
+        d3_title:'Dinner & Party', d3_text:'Dinner, followed by music, dancing, and celebration.',
+        info_getting_there:'Getting There',
+        info_directions:'Bikta BaYaar is located in Carmel Forest. We recommend taking Route 672 (University of Haifa) and avoiding Route&nbsp;7212.',
+        info_dress_code:'Dress Code',
+        info_dress_text:'For those who enjoy coordinating, our colour palette includes burgundy and pink tones.',
+        info_rsvp:"Rsvp's",
+        info_rsvp_text:'Formal invitations and RSVP information will be sent closer to the wedding date, along with full event details.',
+        letter_p1:'We would be honoured to have you with us as we celebrate the beginning of our life together.',
+        letter_p2:'As we count down to the big day, we hope this website has given you all the details you need.',
+        letter_p3:'Your presence means the world to us, and we can’t wait to celebrate together!',
+        letter_closing:'With Love,',
+        letter_signature:'Daniel & Cheli',
+      },
+      he: {
+        nav_story:'הסיפור שלנו', nav_details:'פרטים',
+        hero_eyebrow:"It's a Forever", hero_tagline:'Kind of Thing',
+        hero_date:'יום חמישי, 1 באוקטובר 2026', hero_location:'בקתה ביער 634 · בית אורן, ישראל', hero_cta:'לפרטים', hero_add_calendar:'הוספה ליומן',
+        hero_waze:'פתחו ב-Waze', hero_gmaps:'פתחו ב-Google Maps',
+        hero_route_note:'אנא הגיעו דרך כביש 672 והימנעו מכביש 7212.',
+        cd_days:'ימים', cd_hours:'שעות', cd_minutes:'דקות', cd_seconds:'שניות',
+        story_title_html:'הסיפור <span>שלנו</span>',
+        story_p1:'זה התחיל ממה שנראה כמו צירוף מקרים. ב־2017 דניאל שמע שחלי, ילדה מבית הספר, מתנדבת באותו אחר הצהריים בסופר. אז הוא פשוט הגיע לשם, כאילו זה הדבר הכי טבעי בעולם.',
+        story_p2:'זה עבד. הם התחילו לדבר, ומאז לא הפסיקו.',
+        story_p3:'שמונה שנים לאחר מכן, דניאל וחלי טסו לאיסלנד. במשך שבוע הוא הסתובב עם טבעת בכיס, וחיכה לרגע הנכון. הרגע הגיע בתאקגיל, קניון נסתר של מפלים וצוקים געשיים, בקצה העולם. היא אמרה כן.',
+        details_title:'יום החתונה שלנו', details_schedule:'לוח זמנים',
+        d1_title:'קבלת פנים', d1_text:'מפגש, קוקטלים ומנות פתיחה.',
+        d2_title:'חופה וקידושין', d2_text:'החופה תתקיים תחת כיפת השמיים.',
+        d3_title:'חגיגה', d3_text:'ארוחת ערב, מוזיקה וריקודים.',
+        info_getting_there:'הגעה',
+        info_directions:'בקתה ביער ממוקמת בלב יערות הכרמל. אנו ממליצים להגיע דרך כביש 672 (אוניברסיטת חיפה) ולהימנע מכביש 7212.',
+        info_dress_code:'קוד לבוש',
+        info_dress_text:'למי שמעוניין לתאם, פלטת הצבעים שלנו משלבת בורדו וגווני ורוד.',
+        info_rsvp:'אישורי הגעה',
+        info_rsvp_text:'הזמנות רשמיות ופרטי אישור הגעה יישלחו סמוך למועד החתונה, יחד עם כל פרטי האירוע.',
+        letter_p1:'אנו שמחים ונרגשים להזמין אתכם לחגוג איתנו את היום המאושר בחיינו.',
+        letter_p2:'עם הספירה לאחור ליום הגדול, אנחנו מקווים שהאתר הזה סיפק לכם את כל הפרטים הדרושים.',
+        letter_p3:'נשמח לראותכם בין אורחינו ולחגוג עימנו!',
+        letter_closing:'באהבה,',
+        letter_signature:'דניאל וחלי',
+      }
+    };
+
+    function setLang(lang) {
+      const tr = t[lang];
+      document.documentElement.lang = lang;
+      document.body.className = `lang-${lang}`;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (tr[key] !== undefined) el.innerHTML = tr[key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.dataset.i18nPh;
+        if (tr[key] !== undefined) el.placeholder = tr[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === lang);
+      });
+    }
+
+    function updateCountdown() {
+      const wedding = new Date('2026-10-01T18:30:00');
+      const diff = wedding - new Date();
+      if (diff <= 0) return;
+      document.getElementById('days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('hours').textContent = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('minutes').textContent = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('seconds').textContent = Math.floor((diff % 60000) / 1000);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const calendarEvent = {
+      title: 'Daniel & Cheli Wedding',
+      location: 'Bikta BaYaar 634, Beit Oren, Israel',
+      details: 'We cannot wait to celebrate with you. Please arrive via Route 672 and avoid Route 7212.',
+      start: '20261001T190000',
+      end: '20261002T010000',
+      timeZone: 'Asia/Jerusalem'
+    };
+
+    function buildGoogleCalendarUrl() {
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: calendarEvent.title,
+        dates: `${calendarEvent.start}/${calendarEvent.end}`,
+        location: calendarEvent.location,
+        details: calendarEvent.details,
+        ctz: calendarEvent.timeZone
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function downloadIcsFile() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DanielAndCheli//Wedding//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${calendarEvent.start}-daniel-cheli@wedding`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')}`,
+        `DTSTART;TZID=${calendarEvent.timeZone}:${calendarEvent.start}`,
+        `DTEND;TZID=${calendarEvent.timeZone}:${calendarEvent.end}`,
+        `SUMMARY:${calendarEvent.title}`,
+        `DESCRIPTION:${calendarEvent.details.replace(/\n/g, '\\n')}`,
+        `LOCATION:${calendarEvent.location}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'daniel-cheli-wedding.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function addToCalendar() {
+      const ua = navigator.userAgent || '';
+      const useGoogle = /Android|CrOS/i.test(ua);
+      if (useGoogle) {
+        window.open(buildGoogleCalendarUrl(), '_blank', 'noopener,noreferrer');
+        return;
+      }
+      downloadIcsFile();
+    }
+
+    const cards = document.querySelectorAll('.detail-card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 150);
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(c => observer.observe(c));
+  </script>
+</body>
+</html>
